@@ -1,0 +1,19 @@
+<h2>Teacher Dashboard</h2>
+
+<p>Welcome, Teacher!</p>
+
+<a href="/create_test">Create New Test</a>
+
+<h3>Your Tests:</h3>
+
+{% for t in tests %}
+    <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+        <strong>{{ t.title }}</strong><br>
+        {{ t.description }}<br>
+        Start: {{ t.start_time }}<br>
+        End: {{ t.end_time }}<br>
+
+        <a href="/add_question/{{ t.id }}">Add Questions</a><br>
+        <a href="/view_results/{{ t.id }}">View Results</a>
+    </div>
+{% endfor %}
